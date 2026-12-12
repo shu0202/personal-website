@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/site.config";
 import "./globals.css";
 
@@ -26,17 +27,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
-          <Link href="/" className="font-semibold tracking-tight">
-            {site.name}
-          </Link>
-        </header>
+        <SiteHeader />
         <main className="mx-auto w-full max-w-6xl flex-1 px-6 pb-16">
           {children}
         </main>
-        <footer className="mx-auto w-full max-w-6xl px-6 py-8 text-sm text-neutral-500">
-          © {site.name}
-        </footer>
+        <SiteFooter />
       </body>
     </html>
   );

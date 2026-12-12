@@ -39,8 +39,8 @@ async function AlbumContent({ params }: Pick<PageProps<"/albums/[album]">, "para
 export default function AlbumPage(props: PageProps<"/albums/[album]">) {
   return (
     <div className="pt-4">
-      <Link href="/" className="text-sm text-neutral-500 hover:text-foreground">
-        ← All albums
+      <Link href="/gallery" className="text-sm text-neutral-500 hover:text-foreground">
+        ← Gallery
       </Link>
       <div className="mt-6">
         <Suspense fallback={<p className="text-neutral-500">Loading photos…</p>}>
