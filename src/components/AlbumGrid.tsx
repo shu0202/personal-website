@@ -13,7 +13,7 @@ const EAGER_COUNT = 4;
 // (or keyboard focus) the box turns grey and the title shows below the cover.
 // The covers appear one by one, from left to right, with a top-to-bottom wipe.
 export function AlbumGrid({ albums }: { albums: Album[] }) {
-  const { isVisible, markLoaded, observe } = useReveal(albums.length);
+  const { isVisible, loadingFor, markLoaded, observe } = useReveal(albums.length);
 
   return (
     <div className="grid grid-cols-1 gap-y-10 sm:grid-cols-4 sm:gap-y-6 sm:pt-10">
@@ -42,7 +42,7 @@ export function AlbumGrid({ albums }: { albums: Album[] }) {
                 onLoad={() => markLoaded(i)}
                 onError={() => markLoaded(i)}
                 // The first row is above the fold: load it at once (better LCP).
-                loading={i < EAGER_COUNT ? "eager" : undefined}
+                loading={loadingFor(i, i < EAGER_COUNT)}
                 sizes="(max-width: 640px) 100vw, 25vw"
                 className="h-auto w-full sm:absolute sm:inset-0 sm:h-full sm:object-contain"
               />

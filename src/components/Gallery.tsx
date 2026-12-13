@@ -40,7 +40,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
   // are hidden until they load, so the change after load is not visible.
   const columnCount = useSyncExternalStore(subscribeColumnCount, getColumnCount, () => 3);
   const columns = useMemo(() => toColumns(photos, columnCount), [photos, columnCount]);
-  const { isVisible, markLoaded, observe } = useReveal(photos.length);
+  const { isVisible, loadingFor, markLoaded, observe } = useReveal(photos.length);
 
   const open = (i: number) => {
     setIndex(i);
@@ -93,7 +93,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
                     height={photo.height}
                     alt={photo.caption || photo.albumTitle}
                     // The first row is above the fold: load it at once (better LCP).
-                    loading={i < EAGER_COUNT ? "eager" : undefined}
+                    loading={loadingFor(i, i < EAGER_COUNT)}
                     onLoad={() => markLoaded(i)}
                     onError={() => markLoaded(i)}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

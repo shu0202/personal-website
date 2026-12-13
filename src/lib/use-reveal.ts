@@ -23,7 +23,11 @@ export function useReveal(count: number) {
   // Photos that were on screen at least once. A photo below the fold
   // appears when you scroll to it.
   const [seen, setSeen] = useState<boolean[]>(() => new Array(count).fill(false));
+  // Photos near the screen. The browser does not lazy-load an image that is
+  // fully clipped (hidden by the wipe), so the hook starts the load itself.
+  const [near, setNear] = useState<boolean[]>(() => new Array(count).fill(false));
   const observer = useRef<IntersectionObserver | null>(null);
+  const nearObserver = useRef<IntersectionObserver | null>(null);
   const indexOf = useRef(new Map<Element, number>());
 
   // Ref callbacks run on each render: only set state the first time.
@@ -58,17 +62,39 @@ export function useReveal(count: number) {
       },
       { rootMargin: "0px 0px -10% 0px" },
     );
-    indexOf.current.forEach((_, el) => observer.current!.observe(el));
-    return () => observer.current?.disconnect();
+    nearObserver.current = new IntersectionObserver(
+      (entries) =>
+        setNear((prev) => {
+          const newlyNear = entries
+            .filter((e) => e.isIntersecting)
+            .map((e) => indexOf.current.get(e.target)!)
+            .filter((j) => !prev[j]);
+          if (newlyNear.length === 0) return prev;
+          const next = [...prev];
+          for (const j of newlyNear) next[j] = true;
+          return next;
+        }),
+      { rootMargin: "100% 0px" },
+    );
+    indexOf.current.forEach((_, el) => {
+      observer.current!.observe(el);
+      nearObserver.current!.observe(el);
+    });
+    return () => {
+      observer.current?.disconnect();
+      nearObserver.current?.disconnect();
+    };
   }, []);
 
   const observe = useCallback((i: number, el: Element | null) => {
     if (!el) return;
     indexOf.current.set(el, i);
     observer.current?.observe(el);
+    nearObserver.current?.observe(el);
     return () => {
       indexOf.current.delete(el);
       observer.current?.unobserve(el);
+      nearObserver.current?.unobserve(el);
     };
   }, []);
 
@@ -84,5 +110,7 @@ export function useReveal(count: number) {
   }, [shown, count, loaded, inView]);
 
   const isVisible = (i: number) => i < shown && loaded[i] && seen[i];
-  return { isVisible, markLoaded, observe };
+  // Use as the image "loading" value: "eager" starts the load at once.
+  const loadingFor = (i: number, eager: boolean) => (eager || near[i] ? "eager" : "lazy");
+  return { isVisible, loadingFor, markLoaded, observe };
 }
