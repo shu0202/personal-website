@@ -31,15 +31,30 @@ type CloudinaryResource = {
   context?: { custom?: Record<string, string> };
 };
 
-// Gets all photos with the site tag from Cloudinary.
+type Library = {
+  // Album photos, newest first. Covers are not included (getAlbum adds them).
+  photos: Photo[];
+  // Album slug -> cover image (a file named "_" in the album folder).
+  covers: Record<string, Photo>;
+};
+
+// Gets all images with the site tag from Cloudinary.
 // The result is cached. The webhook route clears the cache after an upload.
-export async function getPhotos(): Promise<Photo[]> {
+async function getLibrary(): Promise<Library> {
   "use cache";
   cacheTag(PHOTOS_CACHE_TAG);
-  // Fallback refresh if a webhook does not arrive.
-  cacheLife("days");
+  // Production: the webhook clears the cache; "days" is the fallback refresh.
+  // Development: no webhook reaches your computer, so the server checks
+  // Cloudinary again in the background 5 seconds after the last check.
+  // Keep stale and expire at 5 minutes or more: shorter values remove the data
+  // from the prerender and App Shell and cause "Blocking Route" errors.
+  if (process.env.NODE_ENV === "development") {
+    cacheLife({ stale: 300, revalidate: 5, expire: 3600 });
+  } else {
+    cacheLife("days");
+  }
 
-  if (!cloudinaryIsConfigured()) return [];
+  if (!cloudinaryIsConfigured()) return { photos: [], covers: {} };
 
   const cloudinary = getCloudinary();
   const resources: CloudinaryResource[] = [];
@@ -66,36 +81,54 @@ export async function getPhotos(): Promise<Photo[]> {
     cursor = page.next_cursor;
   } while (cursor);
 
-  return resources
-    .map((r) => {
-      const custom = r.context?.custom ?? {};
-      return {
-        id: r.public_id,
-        url: r.secure_url,
-        width: r.width,
-        height: r.height,
-        album: custom.album || "uncategorized",
-        albumTitle: custom.album_title || custom.album || "Uncategorized",
-        caption: custom.caption || "",
-        createdAt: r.created_at,
-      };
-    })
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const photos: Photo[] = [];
+  const covers: Record<string, Photo> = {};
+
+  for (const r of resources) {
+    const custom = r.context?.custom ?? {};
+    const photo: Photo = {
+      id: r.public_id,
+      url: r.secure_url,
+      width: r.width,
+      height: r.height,
+      album: custom.album || "uncategorized",
+      albumTitle: custom.album_title || custom.album || "Uncategorized",
+      caption: custom.caption || "",
+      createdAt: r.created_at,
+    };
+    const isCover = custom.cover === "true" || /(^|\/)_cover$/.test(r.public_id);
+    if (isCover) covers[photo.album] = photo;
+    else photos.push(photo);
+  }
+
+  photos.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  return { photos, covers };
+}
+
+export async function getPhotos(): Promise<Photo[]> {
+  return (await getLibrary()).photos;
+}
+
+// Every image on the site: album photos and covers.
+export async function getAllPhotos(): Promise<Photo[]> {
+  const { photos, covers } = await getLibrary();
+  return [...Object.values(covers), ...photos];
 }
 
 export async function getAlbums(): Promise<Album[]> {
-  const photos = await getPhotos();
+  const { photos, covers } = await getLibrary();
   const albums = new Map<string, Album>();
   for (const photo of photos) {
     const existing = albums.get(photo.album);
     if (existing) {
       existing.count += 1;
     } else {
-      // Photos are newest first, so the first photo is the cover.
+      // Use the "_" cover file. Without one, use the newest photo
+      // (photos are newest first, so this is the first photo of the album).
       albums.set(photo.album, {
         slug: photo.album,
         title: photo.albumTitle,
-        cover: photo,
+        cover: covers[photo.album] ?? photo,
         count: 1,
       });
     }
@@ -104,7 +137,10 @@ export async function getAlbums(): Promise<Album[]> {
 }
 
 export async function getAlbum(slug: string) {
-  const photos = (await getPhotos()).filter((p) => p.album === slug);
+  const { photos: all, covers } = await getLibrary();
+  const photos = all.filter((p) => p.album === slug);
   if (photos.length === 0) return null;
-  return { slug, title: photos[0].albumTitle, photos };
+  // The cover ("_" file) is also the first photo inside the album.
+  const cover = covers[slug];
+  return { slug, title: photos[0].albumTitle, photos: cover ? [cover, ...photos] : photos };
 }

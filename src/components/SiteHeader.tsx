@@ -12,7 +12,7 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-6">
+    <header className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-6 sm:px-14">
       <Link href="/" className="text-lg tracking-tight whitespace-nowrap">
         {site.name}
       </Link>

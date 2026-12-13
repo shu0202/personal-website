@@ -1,0 +1,231 @@
+% Yan Chun Yeung Resume
+% Accurate as of Month Date Year
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage{tabularx}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage{fontawesome}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+
+\usepackage[charter]{mathdesign} % Bitstream Charter
+% \usepackage{newpxtext,newpxmath} % Palatino
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.50in}
+\addtolength{\evensidemargin}{-0.50in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeItemNoBullet}[2]{
+  \item[]\small{
+    \hspace{-9pt}\textbf{#1}{: #2 \vspace{-6pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item[]
+  \begin{tabular*}{0.98\textwidth}{l@{\extracolsep{\fill}}r}
+      \hspace{-10pt}\textbf{#1} & #2 \\
+      \hspace{-10pt}\textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+
+\renewcommand{\labelitemii}{$\circ$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+% custom commands
+\newcommand{\shorterSection}[1]{\vspace{-10pt}\section{#1}}
+
+%-------------------------------------------
+%%%%%%  CV STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING-----------------
+\begin{table}[]
+    \begin{tabularx}{\textwidth}{Xr}
+        \Huge{Yan Chun Yeung (Ivan)}
+        &
+        \begin{tabular}[c]{@{}r@{}}
+            \href{yeungyanchun02@gmail.com}{yeungyanchun02@gmail.com} \\
+            \href{tel:07867360968}{07867360968}| London, United Kingdom\\
+            \href{https://ivanyeung.netlify.app/}{Personal site} |
+            \href{https://github.com/shu0202}{Github} |
+            \href{https://www.linkedin.com/in/yan-chun-yeung-a0803320b/}{LinkedIn}
+        \end{tabular}
+    \end{tabularx}\vspace{-25pt}
+\end{table}
+
+%-----------Personal Statement-----------------
+\shorterSection{Personal Statement}
+\small
+I am a master of computer science student at the University of Bath and an economics and finance graduate from the University of Hong Kong. I had an internship experience during the second year of my university studies where I got to work in a world-leading insurance company, the AIA Company Limited. During the internship, I had an opportunity to work on the design of an internal system which is based on Microsoft Business Application Solutions. I am also capable of reading and writing codes in different languages including C, C++, Java, Python and JavaScript. Besides, I can communicate fluently in multiple languages including English, Chinese and Japanese. I believe this could be an advantage in collaborating with colleagues from different backgrounds.
+\vspace{6pt}
+
+%-----------SKILLS-----------------
+\shorterSection{Technical Skills \& Certification}
+\vspace{-13pt}
+\begin{multicols}{2}
+  \resumeSubHeadingListStart
+  \small
+    \item{
+        \textbf{Programming Languages/ Technologies}{: C, C++, Java, Python, Bash/Shell Scripting, R, Ren’Py, JavaScript (React/ React-native), SQL, Firebase}
+    } \vspace{-5pt}
+    \item{
+        \textbf{DevOps}{: Git}
+    } \vspace{-5pt}
+    \item{
+        \textbf{Documentation}{: Miro, Microsoft Office Suite}
+    } \vspace{-5pt}
+    \item{
+        \textbf{Languages}{: English, Chinese, Japanese, Cantonese}
+    }
+    \item{
+        \textbf{Certification}{: Neo4j Certified Professional}
+    }
+
+
+\resumeSubHeadingListEnd
+\end{multicols}
+%-----------EXPERIENCE-----------------
+\shorterSection{Experience}
+ \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {AIA Company Limited}{Hong Kong}
+      {Compliance Intern}{June 2022 - Sept 2022}
+      \resumeItemListStart
+      \resumeItem{Worked across anti-money laundering, regulatory and sales compliance.}
+      \resumeItem{Helped with preparing dashboards and presentations. Undertaken multi-geographical data analysis.}
+       \resumeItem{Helped with system design via acceptance test and user manual development.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------------
+\shorterSection{Personal Projects}
+\vspace{-13pt}
+\begin{multicols}{2}
+  \resumeSubHeadingListStart
+      \resumeSubItem{\href{https://github.com/shu0202/Adventure-of-Chi-Hang-final-}{\textbf{Adventure of Chi Hang}}}
+  {An original dialogue-based game built using Ren’Py \\
+     \emph{Ren’Py}
+        \vspace{-5pt}
+        \begin{itemize}
+            \item Ren’Py is a language derived from Python
+            \item Ren’Py is used for in-game effects, transition and UI designs
+            \item Featured a customised UI, an in-game quick menu, and an end roll credit
+        \end{itemize}
+     }
+     \resumeSubItem{\href{https://github.com/shu0202/Epiphany}{\textbf{Anton 3.0}}}
+  {A music auto-composing software\\
+     \emph{Python, bash/shell scripting, PyQt5, ASP clingo}
+        \vspace{-5pt}
+        \begin{itemize}
+            \item Project for dissertation of masters degree
+            \item A music composing software that uses PyQt5 as front-end
+        \end{itemize}
+     }
+     \resumeSubItem{\href{https://github.com/shu0202/Flight-DBMS}{\textbf{Flight DBMS system}}}
+  {A Database management system built using Python and sqlite3\\
+     \emph{Python, sqlite3 library}
+        \vspace{-5pt}
+        \begin{itemize}
+            \item An airline DMBS simulator with a text-based UI
+            \item Functionalities include essential operations (CRUD) for managing the database
+        \end{itemize}
+     }
+     \resumeSubItem{\href{https://github.com/dfoshidero/Bloom}{\textbf{Bloom}}}
+  {A plant management mobile game created using react-native\\
+     \emph{JavaScript, React, React-native}
+        \vspace{-5pt}
+        \begin{itemize}
+            \item An educational game that adopts the theme of indoor house plant management and care
+            \item Development team has adopted the scrum framework and agile methodologies
+        \end{itemize}
+     }
+  \resumeSubHeadingListEnd
+  \end{multicols}
+
+%-----------Other Activities-----------------
+\shorterSection{Other Activities}
+  \resumeSubHeadingListStart
+    \resumeSubItem{\textbf{Hack SouthWest}}
+  {Hackathon organised by University of Exeter \\
+     \emph{Exeter, 2024}
+        \vspace{-5pt}
+        \begin{itemize}
+            \item Second Place
+            \item Developed \href{https://devpost.com/software/pool-nzrkq8}{\textbf{Pool}} using firebase and React-Native, a secure and user-friendly peer-to-peer lending mobile app
+        \end{itemize}
+     }
+ \resumeSubHeadingListEnd
+%-----------EDUCATION-----------------
+\shorterSection{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University of Bath}{Bath, United Kingdom}
+      {Master of Science (MSc) in Computer Science}{Expected Graduation Sept 2024}{
+
+     \hspace{-12pt} Working towards a merit \\
+     \hspace{-12pt} Relevant modules: Software Engineering (76\%), Principles of Programming (76\%), Reinforcement Learning (73\%),
+
+     Database (74\%)
+
+      }
+
+    \resumeSubheading
+      {University of Hong Kong}{Hong Kong}
+      {Bachelor of Economics \& Finance}{Sept 2019 - July 2023}{
+
+      \hspace{-12pt} Second Class Honours Division One (2:1) \\
+      \hspace{-12pt} Relevant modules: Computer Programming (B+), Programming Technologies (B), Big Data Economics (B)
+      }
+
+
+
+
+  \resumeSubHeadingListEnd
+
+\end{document}

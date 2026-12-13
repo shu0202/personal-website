@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/site.config";
 import "./globals.css";
@@ -28,10 +27,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">
         <SiteHeader />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-6 pb-16">
+        <main className="flex w-full flex-1 flex-col px-4 pb-16 sm:px-14">
           {children}
         </main>
-        <SiteFooter />
       </body>
     </html>
   );

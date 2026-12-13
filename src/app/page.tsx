@@ -1,4 +1,8 @@
-// The home page shows only the header (name and nav buttons) from the layout.
-export default function Home() {
-  return null;
+import { Slideshow } from "@/components/Slideshow";
+import { getAllPhotos } from "@/lib/photos";
+
+// The home page shows the header and a slideshow of all photos.
+export default async function Home() {
+  const photos = await getAllPhotos();
+  return <Slideshow photos={photos} />;
 }

@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "photos:sync": "tsx scripts/photos.mts sync",
-    "photos:watch": "tsx scripts/photos.mts watch"
+    "photos:watch": "tsx scripts/photos.mts watch",
+    "photos:clean": "tsx scripts/photos.mts clean"
   },
   "dependencies": {
     "cloudinary": "^2.11.0",
