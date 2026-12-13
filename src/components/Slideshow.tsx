@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { Photo } from "@/lib/photos";
+import { revealClass } from "@/lib/use-reveal";
 
 const SLIDE_MS = 10_000;
 
@@ -50,6 +51,9 @@ function roundOrder(photos: Photo[], seed: number, round: number): Photo[] {
 export function Slideshow({ photos }: { photos: Photo[] }) {
   const seed = useSyncExternalStore(subscribe, getClientSeed, getServerSeed);
   const [{ round, index }, setPosition] = useState({ round: 0, index: 0 });
+  // The first photo uses the top-down wipe after it loads.
+  // The photos after it use the fade-in.
+  const [firstLoaded, setFirstLoaded] = useState(false);
 
   const order = useMemo(
     () => (seed === null ? null : roundOrder(photos, seed, round)),
@@ -70,6 +74,7 @@ export function Slideshow({ photos }: { photos: Photo[] }) {
 
   const current = order[index];
   const next = index + 1 < order.length ? order[index + 1] : null;
+  const isFirst = round === 0 && index === 0;
 
   return (
     <div className="relative min-h-[50vh] flex-1">
@@ -81,7 +86,14 @@ export function Slideshow({ photos }: { photos: Photo[] }) {
         fill
         loading="eager"
         sizes="100vw"
-        className="animate-fade-in object-contain"
+        onLoad={
+          isFirst
+            ? // Wait two frames, so the browser paints the clipped state
+              // before the wipe starts (also for a cached photo).
+              () => requestAnimationFrame(() => requestAnimationFrame(() => setFirstLoaded(true)))
+            : undefined
+        }
+        className={`object-contain ${isFirst ? revealClass(firstLoaded) : "animate-fade-in"}`}
       />
       {/* Load the next photo in the background, so it shows at once. */}
       {next && (

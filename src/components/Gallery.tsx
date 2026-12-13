@@ -161,7 +161,8 @@ function LightboxButton({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="rounded-full bg-white/10 px-4 py-2 text-white hover:bg-white/20"
+      // Icon only, no background. On hover the icon gets dull.
+      className="px-4 py-2 text-white transition-opacity hover:opacity-50 focus-visible:opacity-50"
     >
       {children}
     </button>
