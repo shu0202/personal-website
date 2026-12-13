@@ -136,9 +136,16 @@ export async function getAlbums(): Promise<Album[]> {
   return [...albums.values()];
 }
 
+// Last part of the Cloudinary id, which comes from the file name (for example "12").
+const fileName = (photo: Photo) => photo.id.slice(photo.id.lastIndexOf("/") + 1);
+
+// File name order with numbers in number order: 1, 2, 3, ... 10, not 1, 10, 2.
+const byFileName = (a: Photo, b: Photo) =>
+  fileName(a).localeCompare(fileName(b), undefined, { numeric: true });
+
 export async function getAlbum(slug: string) {
   const { photos: all, covers } = await getLibrary();
-  const photos = all.filter((p) => p.album === slug);
+  const photos = all.filter((p) => p.album === slug).sort(byFileName);
   if (photos.length === 0) return null;
   // The cover ("_" file) is also the first photo inside the album.
   const cover = covers[slug];

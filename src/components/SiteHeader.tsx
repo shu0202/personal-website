@@ -12,12 +12,15 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-6 sm:px-14">
+    // Phones: the name, then the nav under it, both on the left edge.
+    // Wider screens: the name on the left, the nav on the right.
+    <header className="flex w-full flex-col items-start gap-2 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-14">
       <Link href="/" className="text-lg tracking-tight whitespace-nowrap">
         {site.name}
       </Link>
 
-      <nav aria-label="Main" className="-mr-3 ml-auto flex items-center gap-1 sm:mr-0">
+      {/* -ml-3 lines the first link's text up with the name above it. */}
+      <nav aria-label="Main" className="-ml-3 flex flex-wrap items-center gap-1 sm:ml-0">
         {nav.map((item) => {
           const isActive =
             pathname === item.href ||
