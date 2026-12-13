@@ -77,7 +77,7 @@ export function Slideshow({ photos }: { photos: Photo[] }) {
   const isFirst = round === 0 && index === 0;
 
   return (
-    <div className="relative min-h-[50vh] flex-1">
+    <div className="relative mt-6 min-h-[50vh] flex-1">
       {/* key: a new element for each photo, so the fade-in runs again. */}
       <Image
         key={current.id}
