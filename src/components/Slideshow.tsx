@@ -77,7 +77,10 @@ export function Slideshow({ photos }: { photos: Photo[] }) {
   const isFirst = round === 0 && index === 0;
 
   return (
-    <div className="relative mt-6 min-h-[50vh] flex-1">
+    // Phones: the box has equal space above and below it, so the photo is in
+    // the middle of the screen. 9rem is more than the header height.
+    // Wider screens: the box fills the space under the header.
+    <div className="fixed inset-x-4 inset-y-36 sm:relative sm:inset-auto sm:mt-6 sm:min-h-[50vh] sm:flex-1">
       {/* key: a new element for each photo, so the fade-in runs again. */}
       <Image
         key={current.id}
