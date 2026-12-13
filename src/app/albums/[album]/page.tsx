@@ -27,10 +27,7 @@ async function AlbumContent({ params }: Pick<PageProps<"/albums/[album]">, "para
 
   return (
     <>
-      <h1 className="text-3xl font-semibold tracking-tight">{data.title}</h1>
-      <p className="mt-1 mb-8 text-sm text-neutral-500">
-        {data.photos.length} {data.photos.length === 1 ? "photo" : "photos"}
-      </p>
+      <h1 className="mb-8 text-3xl font-semibold tracking-tight">{data.title}</h1>
       <Gallery photos={data.photos} />
     </>
   );
