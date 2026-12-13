@@ -1,70 +1,69 @@
-# Getting Started with Create React App
+# Personal website
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Next.js 16 photo site. Photos live in Cloudinary. You upload them from a local folder.
 
-## Available Scripts
+## Setup
 
-In the project directory, you can run:
+1. Make a free account at <https://cloudinary.com>.
+2. Copy the env file and add the 3 values from **Settings > API Keys**:
 
-### `npm start`
+   ```bash
+   cp .env.example .env.local
+   ```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+3. Install and start:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+   ```bash
+   npm install
+   npm run dev
+   ```
 
-### `npm test`
+4. Change your name and tagline in `src/site.config.ts`.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Add photos
 
-### `npm run build`
+Put photos in `photos/`. Each subfolder is one album:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+photos/
+  Japan 2026/
+    IMG_0001.jpg
+    captions.json      optional: { "IMG_0001.jpg": "Kyoto at dawn" }
+    _.jpg              optional: album cover (thumbnail)
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Album cover
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Name one image `_` (for example `_.png` or `_.jpg`) to make it the album thumbnail on the Gallery page. Inside the album, the cover is also the first photo. Without a cover file, the thumbnail is the newest photo in the album. To change the cover, replace the `_` file and sync again.
 
-### `npm run eject`
+| Command | What it does |
+|---|---|
+| `npm run photos:sync` | Uploads new or changed photos and captions one time. |
+| `npm run photos:watch` | Syncs, then uploads each new photo when you add it. |
+| `npm run photos:clean` | Lists old copies in Cloudinary (from renamed or deleted files). Deletes nothing. |
+| `npm run photos:clean -- --yes` | Permanently deletes those old copies. |
+| `npm run photos:sync -- --dir ~/Pictures/website` | Uses a different folder. |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- The folder `photos/` is not in Git. `photos/.uploaded.json` records what is uploaded. Do not delete it, or the script uploads all photos again.
+- Maximum file size is 10 MB (Cloudinary free plan). On macOS, the script uploads a JPEG copy of a larger file (your local file does not change).
+- **Duplicates:** sync skips a file with the same content as an uploaded file, and a file that gets the same name as another file in the album (for example `1.jpg` and `1.png`).
+- **Renamed or deleted files:** the old copy stays in Cloudinary. The sync tells you when there are old copies. Run `npm run photos:clean` to see them, then `npm run photos:clean -- --yes` to delete them.
+- Sync and watch never delete photos in Cloudinary. Only `photos:clean -- --yes` deletes.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Webhook (live site updates)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+After you deploy (for example to Vercel), set the webhook in the Cloudinary console:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+1. Go to **Settings > Webhook Notifications > Add notification URL**.
+2. URL: `https://<your-domain>/api/cloudinary-webhook`
+3. Notification types: **Upload**, **Delete**, **Rename**, **Context changed**.
 
-## Learn More
+The route checks the Cloudinary signature, then clears the photo cache. New photos show on the next page visit. Without the webhook, the site refreshes the photo list one time each day.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+In local development (`npm run dev`), the photo list refreshes in the background a few seconds after a change. Reload the page twice to see changes.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Deploy to Vercel
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. Push the repo to GitHub and import it in Vercel.
+2. Add the same 3 `CLOUDINARY_*` variables in **Project > Settings > Environment Variables**.
+3. Deploy, then add the webhook URL (see above).
