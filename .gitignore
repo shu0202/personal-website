@@ -47,3 +47,6 @@ next-env.d.ts
 # keep the example env file
 !.env.example
 
+
+# local setup notes
+SETUP-NOTES.md
