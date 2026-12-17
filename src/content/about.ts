@@ -11,7 +11,7 @@ export const about = {
   intro: ["Yan Chun Yeung", "Software Engineer"],
 
   // Second block: a short bio. One string = one line.
-  bio: ["Graduated from University of Bath at 2024.", "Working as system and software engineer at Limbs and Things, Bristol.", "Outside of work I like to appreciate little moments in life using photography, hence this website."],
+  bio: ["Graduated from University of Bath at 2024.", "Working as systems and software engineer in Bristol.", "Outside of work I like to appreciate little moments in life using photography, hence this website."],
 
   // Sections with a heading, for example exhibitions or clients.
   sections: [
@@ -20,8 +20,7 @@ export const about = {
     { 
       heading: "Experience",
       lines: [
-        "Limbs and Things, System and Software Engineer, 2024 – present",
-        "AIA, Compliance Intern, 2022",
+        "Limbs and Things, Systems and Software Engineer, 2024 – present",
       ]
     },
     {
